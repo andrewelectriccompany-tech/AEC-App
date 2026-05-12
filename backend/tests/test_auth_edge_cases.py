@@ -38,7 +38,11 @@ def test_invalid_audience_or_issuer_returns_401() -> None:
 
 
 def test_missing_role_claim_returns_401() -> None:
-    token = jwt.encode({'aud': 'aec-app-api', 'iss': 'aec-app'}, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
+    token = jwt.encode(
+        {'aud': 'aec-app-api', 'iss': 'aec-app'},
+        settings.jwt_secret_key,
+        algorithm=settings.jwt_algorithm,
+    )
     res = client.get('/assets', headers={'Authorization': f'Bearer {token}'})
     assert res.status_code == 401
 
