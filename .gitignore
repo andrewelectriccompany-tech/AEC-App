@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/.venv/
+frontend/node_modules/
+
+backend/*.egg-info/
+.coverage
+
+backend/*.db
+backend/coverage.xml
+frontend/coverage/
