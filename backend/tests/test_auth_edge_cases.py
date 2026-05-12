@@ -59,3 +59,13 @@ def test_not_before_in_future_returns_401() -> None:
     )
     res = client.get('/assets', headers={'Authorization': f'Bearer {token}'})
     assert res.status_code == 401
+
+
+def test_missing_subject_claim_returns_401() -> None:
+    token = jwt.encode(
+        {'role': 'viewer', 'aud': 'aec-app-api', 'iss': 'aec-app'},
+        settings.jwt_secret_key,
+        algorithm=settings.jwt_algorithm,
+    )
+    res = client.get('/assets', headers={'Authorization': f'Bearer {token}'})
+    assert res.status_code == 401

@@ -37,13 +37,14 @@ def _role_from_authorization(authorization: str | None) -> Role:
             token,
             settings.jwt_secret_key,
             algorithms=[settings.jwt_algorithm],
-            audience="aec-app-api",
-            issuer="aec-app",
+            audience='aec-app-api',
+            issuer='aec-app',
+            options={'require': ['exp', 'iat', 'nbf', 'sub', 'role', 'iss', 'aud']},
         )
     except jwt.InvalidTokenError as exc:
         raise HTTPException(status_code=401, detail="Invalid token") from exc
-    role = payload.get("role")
-    if role not in {"admin", "editor", "viewer"}:
+    role = payload.get('role')
+    if role not in {'admin', 'editor', 'viewer'}:
         raise HTTPException(status_code=401, detail="Invalid token role")
     return role
 
